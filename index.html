@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pocket Money · Livrets 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background: #f2f2f7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 12px;
+        }
+
+        .card {
+            max-width: 450px;
+            width: 100%;
+            background: white;
+            border-radius: 32px;
+            padding: 20px 16px 24px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .icon {
+            background: #e6e6ec;
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+        }
+
+        .title h2 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #000;
+        }
+
+        .title span {
+            background: #f1f1f5;
+            font-size: 12px;
+            padding: 3px 12px;
+            border-radius: 30px;
+            color: #5c5c5e;
+        }
+
+        .motif {
+            background: #f8f8fc;
+            border-radius: 16px;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            font-size: 15px;
+            border: 1px solid #efeff4;
+        }
+
+        .motif span { color: #007aff; font-weight: 600; }
+
+        select {
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 30px;
+            border: 1.5px solid #e5e5ea;
+            background: #f8f8fc;
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 16px;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238e8e93' stroke-width='2'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 18px center;
+            background-size: 16px;
+        }
+
+        .livret-select {
+            width: 100%;
+            padding: 16px 18px;
+            border-radius: 30px;
+            border: 2px solid #007aff;
+            background: #e8f1ff;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23007aff' stroke-width='2.5'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 18px center;
+            background-size: 16px;
+            color: #007aff;
+            cursor: pointer;
+        }
+
+        .field {
+            margin-bottom: 18px;
+        }
+
+        .label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #1c1c1e;
+        }
+
+        .label small {
+            font-weight: 400;
+            color: #8e8e93;
+            background: #f2f2f7;
+            padding: 2px 10px;
+            border-radius: 30px;
+        }
+
+        .input-group {
+            background: #f8f8fc;
+            border-radius: 30px;
+            padding: 4px 16px;
+            border: 1.5px solid #e5e5ea;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-group span {
+            font-size: 20px;
+            color: #8e8e93;
+            margin-right: 8px;
+            min-width: 28px;
+        }
+
+        .input-group input {
+            background: transparent;
+            border: none;
+            outline: none;
+            font-size: 22px;
+            font-weight: 500;
+            width: 100%;
+            padding: 10px 0;
+        }
+
+        .euro-box {
+            background: #e8f1ff;
+            border-radius: 20px;
+            padding: 14px 16px;
+            margin: 16px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #d0e0ff;
+        }
+
+        .euro-box span:first-child { font-weight: 600; color: #1c1c1e; }
+        .euro-value {
+            background: #007aff;
+            color: white;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 20px;
+        }
+
+        .slider-group {
+            background: #f8fbff;
+            border-radius: 24px;
+            padding: 16px;
+            margin: 16px 0;
+            border: 1px solid #d0e0ff;
+        }
+
+        .slider-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .slider-row label { 
+            min-width: 70px; 
+            font-weight: 600; 
+            color: #1c1c1e; 
+        }
+
+        .slider-row input[type="range"] {
+            flex: 1;
+            height: 6px;
+            border-radius: 10px;
+            background: #d0e0ff;
+            -webkit-appearance: none;
+        }
+
+        .slider-row input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 20px;
+            background: #007aff;
+            border: 2px solid white;
+            cursor: pointer;
+        }
+
+        .slider-row input[type="number"] {
+            width: 90px;
+            padding: 10px 14px;
+            border-radius: 30px;
+            border: 1.5px solid #d0e0ff;
+            font-size: 16px;
+            font-weight: 600;
+            color: #007aff;
+            text-align: center;
+            background: white;
+        }
+
+        .slider-value {
+            background: white;
+            border-radius: 30px;
+            padding: 8px 14px;
+            font-weight: 600;
+            color: #007aff;
+            border: 1px solid #d0e0ff;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        .freq-btns {
+            display: flex;
+            gap: 8px;
+            margin: 12px 0;
+        }
+
+        .freq-btn {
+            flex: 1;
+            background: white;
+            border: 1.5px solid #d0e0ff;
+            border-radius: 40px;
+            padding: 10px 0;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .freq-btn.active {
+            background: #007aff;
+            border-color: #007aff;
+            color: white;
+        }
+
+        .capital-box {
+            background: white;
+            border-radius: 20px;
+            padding: 14px;
+            margin: 16px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #d0e0ff;
+        }
+
+        .capital-box span:first-child { font-weight: 600; color: #1c1c1e; }
+        .capital-value {
+            font-weight: 700;
+            color: #007aff;
+            font-size: 22px;
+        }
+
+        .result {
+            background: #1c1c1e;
+            border-radius: 26px;
+            padding: 20px;
+            margin: 16px 0;
+            color: white;
+        }
+
+        .result .label {
+            color: #8e8e93;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            font-size: 13px;
+        }
+
+        .result .number {
+            font-size: 48px;
+            font-weight: 700;
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .result .number span:last-child { font-size: 24px; opacity: 0.8; }
+
+        .result .detail {
+            font-size: 13px;
+            color: #8e8e93;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid #3a3a3c;
+            line-height: 1.5;
+        }
+
+        .timeline {
+            background: #f8f8fc;
+            border-radius: 24px;
+            padding: 16px;
+            margin: 16px 0;
+        }
+
+        .timeline h4 {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .timeline h4 span {
+            background: #1c1c1e;
+            color: white;
+            padding: 3px 12px;
+            border-radius: 30px;
+            font-size: 11px;
+        }
+
+        .bars {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            height: 120px;
+            gap: 2px;
+            margin-bottom: 8px;
+        }
+
+        .bar {
+            flex: 1;
+            background: linear-gradient(to top, #007aff, #60a5ff);
+            border-radius: 6px 6px 3px 3px;
+            min-height: 4px;
+            transition: height 0.1s;
+            position: relative;
+        }
+
+        .bar::after {
+            content: attr(data-value);
+            position: absolute;
+            top: -22px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 9px;
+            background: white;
+            padding: 2px 4px;
+            border-radius: 12px;
+            border: 1px solid #ddd;
+            white-space: nowrap;
+            font-weight: 600;
+        }
+
+        .bar-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 9px;
+            color: #8e8e93;
+            margin-top: 4px;
+        }
+
+        .bar-labels span {
+            flex: 1;
+            text-align: center;
+            transform: rotate(-20deg);
+            white-space: nowrap;
+        }
+
+        .friend {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border: 1px solid #efeff4;
+            border-radius: 40px;
+            margin: 16px 0;
+        }
+
+        .friend .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 40px;
+            background: #d9d9e3;
+        }
+
+        .friend .follow {
+            margin-left: auto;
+            background: #007aff;
+            color: white;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .comment {
+            color: #aeaeb2;
+            font-size: 13px;
+            border-top: 1px solid #efeff4;
+            padding-top: 16px;
+        }
+
+        .info-note {
+            font-size: 13px;
+            color: #007aff;
+            margin: 8px 0 16px 8px;
+            font-weight: 500;
+            background: #ffffff;
+            padding: 8px 14px;
+            border-radius: 40px;
+            display: inline-block;
+            border: 1px solid #d0e0ff;
+        }
+
+        .double-input {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="header">
+            <div class="icon">🏦</div>
+            <div class="title">
+                <h2>Pocket Money</h2>
+                <span>13 ans · Livrets 2026</span>
+            </div>
+        </div>
+
+        <div class="motif">
+            <span>Le Motif</span> prépare l'avenir de ses enfants 🇻🇳
+        </div>
+
+        <!-- Sélecteur devise -->
+        <select id="currency">
+            <option value="1" data-symbol="€">🇪🇺 EUR (Euro)</option>
+            <option value="0.92" data-symbol="$">🇺🇸 USD (Dollar américain)</option>
+            <option value="1.17" data-symbol="£">🇬🇧 GBP (Livre sterling)</option>
+            <option value="0.0062" data-symbol="¥">🇯🇵 JPY (Yen japonais)</option>
+            <option value="0.011" data-symbol="₹">🇮🇳 INR (Roupie indienne)</option>
+            <option value="0.60" data-symbol="A$">🇦🇺 AUD (Dollar australien)</option>
+            <option value="0.000036" data-symbol="₫" selected>🇻🇳 VND (Dong vietnamien)</option>
+        </select>
+
+        <!-- Montant -->
+        <div class="field">
+            <div class="label">
+                <span>💰 Montant</span>
+                <small>saisis le montant</small>
+            </div>
+            <div class="input-group">
+                <span id="currencySymbol">₫</span>
+                <input type="number" id="amount" value="1000000" step="any">
+            </div>
+        </div>
+
+        <!-- Euros convertis -->
+        <div class="euro-box">
+            <span>🇪🇺 En euros</span>
+            <span class="euro-value" id="euroAmount">36.00 €</span>
+        </div>
+
+        <!-- Intérêts composés -->
+        <div class="slider-group">
+            <!-- Liste déroulante des livrets d'épargne - TAUX 2026 -->
+            <select class="livret-select" id="livretSelect">
+                <option value="2.75" data-rate="2.75">🏦 Livret A (2.75% - taux réglementé 2026)</option>
+                <option value="2.25" data-rate="2.25">📒 LDDS (2.25% - Livret de Développement Durable 2026)</option>
+                <option value="3.5" data-rate="3.5">💶 LEP (3.50% - Livret d'Épargne Populaire 2026)</option>
+                <option value="2.25" data-rate="2.25">📘 PEL (2.25% - Plan Épargne Logement 2026)</option>
+                <option value="1.25" data-rate="1.25">📗 CEL (1.25% - Compte Épargne Logement 2026)</option>
+                <option value="1.5" data-rate="1.5">🏦 Livret Jeune (1.50% - 12-25 ans 2026)</option>
+                <option value="3.75" data-rate="3.75">💼 PER (3.75% - Plan Épargne Retraite 2026)</option>
+                <option value="2.5" data-rate="2.5">🏠 LEP Jeune (2.50% - Livret d'Épargne Populaire Jeune 2026)</option>
+                <option value="2" data-rate="2">🌱 Livret Vert (2.00% - Épargne climat 2026)</option>
+                <option value="4" data-rate="4">🚀 Livret Booster (4.00% - promotionnel 2026)</option>
+                <option value="0" data-rate="0" selected>✏️ Personnalisé (ajustement libre)</option>
+            </select>
+            
+            <div class="info-note" id="livretInfo">
+                ✨ Sélectionne un livret 2026 pour appliquer son taux
+            </div>
+
+            <div class="slider-row">
+                <label>Taux %</label>
+                <input type="range" id="rate" min="0" max="15" value="2.75" step="0.05">
+                <div class="double-input">
+                    <input type="number" id="rateInput" min="0" max="15" step="0.05" value="2.75">
+                    <span class="slider-value">%</span>
+                </div>
+            </div>
+
+            <div class="slider-row">
+                <label>Années</label>
+                <input type="range" id="years" min="1" max="150" value="10" step="1">
+                <div class="double-input">
+                    <input type="number" id="yearsInput" min="1" max="150" step="1" value="10">
+                    <span class="slider-value">ans</span>
+                </div>
+            </div>
+
+            <div class="freq-btns" id="freqButtons">
+                <div class="freq-btn" data-freq="1">Annuel</div>
+                <div class="freq-btn" data-freq="4">Trimestriel</div>
+                <div class="freq-btn active" data-freq="12">Mensuel</div>
+            </div>
+
+            <div class="capital-box">
+                <span>📈 Capital après intérêts</span>
+                <span class="capital-value" id="capitalAmount">47.16 €</span>
+            </div>
+        </div>
+
+        <!-- Multiplicateur -->
+        <div class="field">
+            <div class="label">
+                <span>✏️ Multiplicateur</span>
+                <small>facteur de projection</small>
+            </div>
+            <div class="input-group">
+                <span>×</span>
+                <input type="number" id="multiplier" value="3" step="any">
+            </div>
+        </div>
+
+        <!-- Résultat -->
+        <div class="result">
+            <div class="label">RÉSULTAT FINAL</div>
+            <div class="number">
+                <span id="result">141.48</span>
+                <span>€</span>
+            </div>
+            <div class="detail" id="resultDetail">
+                36.00€ → 47.16€ × 3 = 141.48€<br>
+                <span style="color: #60a5ff;">Livret A (2.75% mensuel) sur 10 ans</span>
+            </div>
+        </div>
+
+        <!-- Timeline avec 10 parties -->
+        <div class="timeline">
+            <h4>📅 Évolution sur <span id="yearsDisplay">10</span> ans <span>10 points</span></h4>
+            <div class="bars" id="timelineBars"></div>
+            <div class="bar-labels" id="timelineLabels"></div>
+        </div>
+
+        <!-- Footer -->
+        <div class="friend">
+            <div class="avatar"></div>
+            <span><strong>levraimotif</strong> · livrets 2026 à jour</span>
+            <span class="follow">Suivre</span>
+        </div>
+        <div class="comment">
+            @lovable.dev · Taux 2026 · Saisie clavier · Jusqu'à 150 ans · Diagramme 10 points
+        </div>
+    </div>
+
+    <script>
+        // Récupération des éléments DOM
+        const currency = document.getElementById('currency');
+        const amount = document.getElementById('amount');
+        const multiplier = document.getElementById('multiplier');
+        const currencySymbol = document.getElementById('currencySymbol');
+        const euroAmount = document.getElementById('euroAmount');
+        const rate = document.getElementById('rate');
+        const rateInput = document.getElementById('rateInput');
+        const years = document.getElementById('years');
+        const yearsInput = document.getElementById('yearsInput');
+        const yearsDisplay = document.getElementById('yearsDisplay');
+        const capitalAmount = document.getElementById('capitalAmount');
+        const result = document.getElementById('result');
+        const resultDetail = document.getElementById('resultDetail');
+        const timelineBars = document.getElementById('timelineBars');
+        const timelineLabels = document.getElementById('timelineLabels');
+        
+        // Éléments pour les livrets
+        const livretSelect = document.getElementById('livretSelect');
+        const livretInfo = document.getElementById('livretInfo');
+
+        let freq = 12; // mensuel par défaut
+        let lastManualRate = 2.75;
+        let currentLivretName = "Personnalisé";
+
+        // Synchronisation slider <-> input
+        rate.addEventListener('input', function() {
+            rateInput.value = this.value;
+            if (livretSelect.value !== "0") {
+                livretSelect.value = "0";
+                currentLivretName = "Personnalisé";
+                livretInfo.textContent = "✨ Mode personnalisé - utilise les champs pour ajuster";
+            }
+            lastManualRate = parseFloat(this.value);
+            calculate();
+        });
+
+        rateInput.addEventListener('input', function() {
+            let val = parseFloat(this.value) || 0;
+            if (val < 0) val = 0;
+            if (val > 15) val = 15;
+            this.value = val;
+            rate.value = val;
+            if (livretSelect.value !== "0") {
+                livretSelect.value = "0";
+                currentLivretName = "Personnalisé";
+                livretInfo.textContent = "✨ Mode personnalisé - utilise les champs pour ajuster";
+            }
+            lastManualRate = val;
+            calculate();
+        });
+
+        years.addEventListener('input', function() {
+            yearsInput.value = this.value;
+            yearsDisplay.textContent = this.value;
+            calculate();
+        });
+
+        yearsInput.addEventListener('input', function() {
+            let val = parseInt(this.value) || 1;
+            if (val < 1) val = 1;
+            if (val > 150) val = 150;
+            this.value = val;
+            years.value = val;
+            yearsDisplay.textContent = val;
+            calculate();
+        });
+
+        // Gestion des boutons de fréquence
+        document.querySelectorAll('.freq-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.freq-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                freq = parseInt(this.dataset.freq);
+                calculate();
+            });
+        });
+
+        // Gestion du changement de livret
+        livretSelect.addEventListener('change', function() {
+            const selected = this.options[this.selectedIndex];
+            const livretRate = parseFloat(selected.value);
+            
+            if (livretRate === 0) {
+                rate.value = lastManualRate;
+                rateInput.value = lastManualRate;
+                livretInfo.textContent = "✨ Mode personnalisé - ajuste avec les champs";
+                currentLivretName = "Personnalisé";
+            } else {
+                rate.value = livretRate;
+                rateInput.value = livretRate;
+                lastManualRate = livretRate;
+                currentLivretName = selected.textContent.split('(')[0].trim();
+                livretInfo.textContent = `✅ Taux ${currentLivretName} appliqué : ${livretRate.toFixed(2)}%`;
+            }
+            
+            calculate();
+        });
+
+        // Fonction de calcul des intérêts composés
+        function compound(principal, rate, years, freq) {
+            if (rate === 0) return principal;
+            const r = rate / 100 / freq;
+            const n = years * freq;
+            return principal * Math.pow(1 + r, n);
+        }
+
+        // Fonction principale de calcul
+        function calculate() {
+            // Devise
+            const selected = currency.options[currency.selectedIndex];
+            const rateToEuro = parseFloat(selected.value);
+            const symbol = selected.dataset.symbol;
+            currencySymbol.textContent = symbol;
+
+            // Montant en euros
+            const montant = parseFloat(amount.value) || 0;
+            const euros = montant * rateToEuro;
+            euroAmount.textContent = euros.toFixed(2) + ' €';
+
+            // Taux et années
+            const taux = parseFloat(rate.value) || 0;
+            const annees = parseInt(years.value) || 1;
+
+            // Capital avec intérêts
+            const capital = compound(euros, taux, annees, freq);
+            capitalAmount.textContent = capital.toFixed(2) + ' €';
+
+            // Multiplicateur
+            const mult = parseFloat(multiplier.value) || 0;
+            const resultat = capital * mult;
+            result.textContent = resultat.toFixed(2);
+
+            // Détail
+            const freqText = freq === 1 ? 'annuel' : freq === 4 ? 'trimestriel' : 'mensuel';
+            let livretDisplay = currentLivretName;
+            if (livretSelect.value !== "0") {
+                const selectedOption = livretSelect.options[livretSelect.selectedIndex];
+                livretDisplay = selectedOption.textContent.split('(')[0].trim();
+            }
+            
+            resultDetail.innerHTML = `${euros.toFixed(2)}€ → ${capital.toFixed(2)}€ × ${mult} = ${resultat.toFixed(2)}€<br>` +
+                `<span style="color: #60a5ff;">${livretDisplay} (${taux.toFixed(2)}% ${freqText}) sur ${annees} ans</span>`;
+
+            // Timeline avec 10 parties exactement
+            const points = 10;
+            timelineBars.innerHTML = '';
+            timelineLabels.innerHTML = '';
+
+            const values = [];
+            for (let i = 0; i <= points; i++) {
+                const year = (annees * i) / points;
+                values.push(compound(euros, taux, year, freq));
+            }
+
+            const maxVal = Math.max(...values, 0.01);
+
+            for (let i = 0; i <= points; i++) {
+                // Barre
+                const bar = document.createElement('div');
+                bar.className = 'bar';
+                const height = (values[i] / maxVal) * 100;
+                bar.style.height = Math.max(4, height) + '%';
+                bar.dataset.value = values[i].toFixed(0) + '€';
+                timelineBars.appendChild(bar);
+
+                // Label
+                const label = document.createElement('span');
+                if (i === 0) label.textContent = '0';
+                else if (i === points) label.textContent = annees + 'a';
+                else {
+                    const anneeLabel = (annees * i / points).toFixed(1);
+                    label.textContent = anneeLabel + 'a';
+                }
+                timelineLabels.appendChild(label);
+            }
+        }
+
+        // Écouteurs d'événements supplémentaires
+        currency.addEventListener('change', calculate);
+        amount.addEventListener('input', calculate);
+        multiplier.addEventListener('input', calculate);
+
+        // Initialisation
+        calculate();
+    </script>
+</body>
+</html>
